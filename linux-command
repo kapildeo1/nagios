@@ -1,29 +1,12 @@
- what is linux? ===> linux is a kernel. which manage all software files of operating system. in linux virus not attack easyly in the case of virus attack the virus cant spread in other software wile it stay in the same file only. and by simply deleting that file we can remove virus also thats why linux is more popular in industry than windows os.
- 
- 
- what is os ? ====>  os is a combination of software + kernel = operating system.
- 
- how many fleour in linux ? ====> RHEL,kali,ubuntu,centos,debian,fedora & others.
- 
- linux & windows both are CLI & GUI based. 
-                         
- what is linux?  ====>  software (GNU) + Linux kernel = Liniux operating system.                   
-                           
-  Linux Feature/Advantages
-  
-  
-Open source
-secure
-light weight
-multiuser - multitask  
 
-
-when the user will login to the system by admin so you will directly login to /root directory but in user case they will enter in /home.
 /etc  ====> all configuration file.
 /usr  =====> by default software in stalled in this directory.
 /bin  =====> it contain command by all user & root user can perform.
 /sbin =====> it contain command by root user can perform only.                     
-
+/passwd
+/shadow
+/dev/vda
+/var/lg
 
                            
 how many way for create file ?
@@ -32,7 +15,6 @@ cat - single file creation.
 touch - multiple file creation.
 vi/vim - single file create and editing tool.(new)
 nano -  single file create and editing tool.(old)                        
-                           
 
 
                                                                     cat/tac
