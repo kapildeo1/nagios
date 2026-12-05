@@ -229,8 +229,7 @@ vgremove myvg                                                             ======
 
 
                                                 FOR EXCHANGE OLD HARD DRIVE TO NEW HARD DRIVE
-                                                
-                                                                                    
+                                             
                                                
 NOTE: when you will used move method you can observed there will be down time, so better option is mirroring method.  
       when you try this way, it may be down time at the time of move data.
@@ -246,7 +245,6 @@ lvconvert -m 0 /dev/myvg/lv1 /dev/sdb   (then vgreduce myvg /dev/sdb/)    ======
 echo "- - -" > /system/class/scsi_host/host1/scan    OR                   =========> no need to reboot just refresh after that it will not detect then replace host1 to host2,host3 & host4.
 echo "- - -" > /system/class/fc_host/host*                                =========> channel, SCSI target ID, and LUN
 
-    
 echo "1" > /sys/block/sdb/device/delete                                   =========> remove disc from physical server.
 
 ATTACH NEW HARD DISC: Glo to setting ==> click on add ==> sesect hard drive ==> select SCSI  ==> select on create new virtual disc ==> select size & secect slit virtual disc in to multiple files ==> select machine 2-51 ==> click on finish and click on ok.
@@ -339,18 +337,16 @@ cron.d                                                                 =========
 cron.deny                                                              ===========> in this file you mention username will not allow to create job sheduler.
 cron.allow                                                             ===========> in this file you mention username will allow to create job sheduler.     
                          
-                                    
+              
                                                 PERMISSION                                                    
                                                      
 drwxr-xr-x.                                               ========> last dot indicate ACL permission.                                                   
 d rwx r-x r-x                                             ========> default permission of directory if root user will create
 - rw- r-- r--                                             ========> default permission of file if root user will create                                                                  
 d rwx rwx r-x                                             ========> default permission of directory if normale user will create
-- rw- rw- r--                                             ========> default permission of file if normale user will create                                                                  
+- rw- rw- r--                                             ========> default permission of file if normale user will create
 
- 
-                                              FIND COMMAND
-                                              
+                                              FIND COMMAND                                
                                               
  du -sh (file-path)                                                      ========> you can check the size of that file.
 find (file-path) argument(-name/-size/-perm) file-name/file-size         ========> you can search the file-size/file-name/kind-of-permition.
@@ -365,90 +361,75 @@ find /(file-path) -perm 755 -type f
 find /(file-path) -perm 777 -name kapil -exec chmod 000 {} \;    
 find /(file-path) -mtime 10                                              ========> c=changes,m=modifed & a=access time,data show changes after 10days.                                             
 find /(file-path) -atime 10                                                    
-find /(file-path) -ctime 10                                                     
-                                                     
-                                                     
-                                                     
-                                                     	AWK,SED,CUT,FIND,ECHO,HISTORY,USER MANAGEMENT,GROUP MANAGEMENT,UMASK,ACL,
-                                                     
-                                                     
+find /(file-path) -ctime 10
+
+
+                            	AWK,SED,CUT,FIND,ECHO,HISTORY,USER MANAGEMENT,GROUP MANAGEMENT,UMASK,ACL,
+                                
 getfacl /home/kpatil/script.sh | setfacl --set-file=- /home/kpatil/Downloade/   =====> acl of script file is apply to Downloade folder                                                    
 setfacl -Rm u:kapildeo:rwx /home/kpatil/Downloade/  
 setfacl -dm u:kapildeo:rwx /home/kpatil/Downloade/                        ========> default is not applicable for file.
 setfacl -b /home/kpatil/Downloade/                                                    
-setfacl -b /home/kpatil/Downloade/*                                                     
-                                                     
-                                                     
+setfacl -b /home/kpatil/Downloade/*
                                                      
                                                        FIREWALL 
                                                        
- firewall-cmd --add-interface=enp03 --permenant --zone=home           ==========> ethernet(enp03) interfacing with zone(home) 
- firewall-cmd --remove-interface=enp03 --permenant --zone=home        ==========> ethernet(enp03) remove from zone(home)
- firewall-cmd --add-port=1111/tcp --permenant                         ==========> add costom port in firewall zone.
- firewall-cmd --permenant --new-zone=kapildeo                         ==========> add new zone name
- firewall-cmd --permenant --delete-zone=kapildeo                      ==========> delete zone name
+firewall-cmd --add-interface=enp03 --permenant --zone=home           ==========> ethernet(enp03) interfacing with zone(home) 
+firewall-cmd --remove-interface=enp03 --permenant --zone=home        ==========> ethernet(enp03) remove from zone(home)
+firewall-cmd --add-port=1111/tcp --permenant                         ==========> add costom port in firewall zone.
+firewall-cmd --permenant --new-zone=kapildeo                         ==========> add new zone name
+firewall-cmd --permenant --delete-zone=kapildeo                      ==========> delete zone name 
  
- 
- 5.7.1. Listing Zones
- firewall-cmd --get-zones                                                       
- firewall-cmd --list-all-zones                                                    
- firewall-cmd --zone=zone-name --list-all                                                    
+Listing Zones
+firewall-cmd --get-zones                                                       
+firewall-cmd --list-all-zones                                                    
+firewall-cmd --zone=zone-name --list-all                                                    
                                                      
- 5.7.2. Modifying firewalld Settings for a Certain Zone
-~]# firewall-cmd --add-service=ssh --zone=public                                                    
+Modifying firewalld Settings for a Certain Zone
+firewall-cmd --add-service=ssh --zone=public                                                    
                                                      
- 5.7.3. Changing the Default Zone
- firewall-cmd --get-default-zone                                                    
- firewall-cmd --set-default-zone zone-name                                                    
+Changing the Default Zone
+firewall-cmd --get-default-zone                                                    
+firewall-cmd --set-default-zone zone-name                                                    
                                                      
- 5.7.4. Assigning a Network Interface to a Zone
- ~]# firewall-cmd --get-active-zones
- ~]# firewall-cmd --zone=zone-name --change-interface=<interface-name>
+Assigning a Network Interface to a Zone
+firewall-cmd --get-active-zones
+firewall-cmd --zone=zone-name --change-interface=<interface-name>
                                                      
- 5.7.5. Assigning a Default Zone to a Network Connection
- /etc/sysconfig/network-scripts/ifcfg-connection-name
- ZONE=zone-name
+Assigning a Default Zone to a Network Connection
+/etc/sysconfig/network-scripts/ifcfg-connection-name
+ZONE=zone-name
  
- 
- 
- 5.7.6. Creating a New Zone
+  
+Creating a New Zone
 
-~]# firewall-cmd --permanent --new-zone=zone-name
-~]# firewall-cmd --reload
-~]# firewall-cmd --get-zones
-~]# firewall-cmd --runtime-to-permanent
+firewall-cmd --permanent --new-zone=zone-name
+firewall-cmd --reload
+firewall-cmd --get-zones
+firewall-cmd --runtime-to-permanent
 
  
-5.7.8. Using Zone Targets to Set Default Behavior for Incoming Traffic
-~]$ firewall-cmd --zone=zone-name --list-all
-~]# firewall-cmd --zone=zone-name --set-target=<default|ACCEPT|REJECT|DROP> 
+Using Zone Targets to Set Default Behavior for Incoming Traffic
+firewall-cmd --zone=zone-name --list-all
+firewall-cmd --zone=zone-name --set-target=<default|ACCEPT|REJECT|DROP> 
+  
  
- 
- 
-5.8. SELinux Point
-
+SELinux Point
 
 /etc/selinux/config                                                      
-   
-   SELINUX=enforcing
-   setenforce 1
-   
-   SELINUX=disabled
-   setenforce 0
 
+setenforce 1                              ======> SELINUX=enforcing
+setenforce 0                              ======> SELINUX=disabled
 
-5.9. FIREWALLD
+FIREWALLD
   
-   systemctl disable firewalld
-   systemctl stop firewalld
-   systemctl reload firewalld
-   
+systemctl disable firewalld
+systemctl stop firewalld
+systemctl reload firewalld
 
  
-                                                                 NMCLI & NMTUI LINUX NETWORK COMMAND
-                                                                                                  
-                                                                                                                
-                                                     
+                                                  NMCLI & NMTUI LINUX NETWORK COMMAND
+
                                           nmtui 
 
 fidown (connection name)                                            =========> conection down
@@ -461,12 +442,10 @@ nmcli connection show                                                =========> 
 nmcli connection show enp03                                          =========> details of enp03 connection                       
 nmcli connection add conn-name mumbai type ethernet ifname ens03 autoconnect yes ipv4.addresses 10.0.2.16/24  ===> add new ethernet connectition with new ip,gateway etc.
 nmcli connection modify enp03 ipv4.addresses 10.0.2.22/24            =========> add new ip address in old ethernet
- 
- 
-                                                              
+
+
                                                                COMPRESS COMMAND
-                                                               
-                                                               
+                                                                                                                              
 gunzip,bunzip,xz,zip,unzip                                          =========> compress data command.
 (z)     (j)  (J)
 tar -czvf kapil.tar source-path                                     =========> compress syntax
@@ -478,9 +457,8 @@ zip kapil /source-file-path                                         =========> c
 zip -r kapil /source-directory                                      =========> compress syntax for directory.
 unzip kapil.zip                                                     =========> decompress syntax
  
- 
-                                                               SSH
- 
+ ###################################################### SSH #################################################################
+
  
  ssh root@10.0.2.22                                                ==========> for remote access.                                                              
 /etc/ssh/sshd_config                                               ==========> enter in this file and perform below operation
@@ -501,13 +479,10 @@ systemctl reload sshd
 
 netstat -tulnp |grep 22                                            ===========> check custum port number of ssh
 ssh-keygen -t rsa                                                  ===========> we have to fire this command in particular user home account. It create pem file "authorized_keys" and copy public key.
- 
 from="ip",                                                         ===========> in front of pub key( it will allow 
  
  
- 
-                                                         (RPM/YUM/DNF) & (APT-GET) & wget
- 
+####################################### (RPM/YUM/DNF) & (APT-GET) & wget ##################################################
  
 rpm -qa  or yum list all                                           ==========> list all packeges.
 rpm -i or yum install httpd                                         ==========> for install packeges.
@@ -527,11 +502,9 @@ wget link-address                                                  =========> by
 which httpd                                                        =========> command use to show path of package.
 
 
-
-                                                        	SWAP PARTITION CREATE BY HD PARTITION METHOD & FILE METHOD 
+################### SWAP PARTITION CREATE BY HD PARTITION METHOD & FILE METHOD ##################################################                                        	
                                                         	
-                                                        	
-add one hard disk 
+Add one hard disk
 fdisk  /dev/sdb                                                     ==========> Enter inside the disk
 then create partition by presing n button  3 permanent + 1 extended = total 4 we can create  
 change hexa code by presing "t" & enter partition number  then "82" hex code for swap creation.
@@ -542,8 +515,7 @@ swapon -s                                                           ==========> 
 vi /etc/fstab   (/dev/sdb2   swap   sawp   defaults  0 0)           ==========> for permanent use enter in this file.
 swapoff /dev/sdb2
 
- 
- 
+  
 fallocate -l 1G /swapfile
 mkswap /swapfile
 chmod 0600 /swapfile
@@ -555,10 +527,7 @@ For Removce swap 1) vi /etc/fstab  - remove from here
                  2) swapoff /swapfile - make off
                  3) fdisk  /dev/sdb  - remove from here
 
-
-
-                                                     BREAK ROOT PASSWORD
-                                                     
+######################################## BREAK ROOT PASSWORD ############################################################################
                                                      
 press E enter in kernel
                                                     
@@ -578,11 +547,7 @@ Next,At the prompt ,enter: touch /.autorelabel.
 
 Type exit to leave the chroot environment & again exit.
 
-
-
-
-                                                   SET GRUB FILE PASSWORD
-
+######################################## SET GRUB FILE PASSWORD ############################################################################
 
 cd /boot/grub2/                                                  ===========> for set password
 grub2-setpassword
@@ -590,11 +555,8 @@ verify user.cfg is create or not
 grub2-mkconfig -o /boot/grub2/grub.cfg
 reboot
 rm -f  user.cfg                                                   ===========> for remove password
-                                        
-                                        
-                                        
-                                                 GRUB.CFG FILE RECOVERY
-                                                 
+
+######################################## GRUB.CFG FILE RECOVERY ############################################################################
                                                  
 1).Go to setting set .iso file from CD/DVD RO PEN DRIVE
 2).make power off then power on.
@@ -605,12 +567,9 @@ rm -f  user.cfg                                                   ===========> f
 7).chroot /mnt/sysroot/                                      ===========> there is line "your system is mounted under '/mnt/sysroot/' thats we took this path"
 8).grub2-mkconfig -o /boot/grub2/grub.cfg                    ===========> "grub.cfg" file is corrupted.
 9).exit again exit
-10).Go to setting remove .iso file from CD/DVD RO PEN DRIVE  ===========> otherwise it will boot from iso file.                                   
+10).Go to setting remove .iso file from CD/DVD RO PEN DRIVE  ===========> otherwise it will boot from iso file.
 
-
-                                               
-                                                KERNEL FILE RECOVERY
-                                                
+######################################## KERNEL FILE RECOVERY #############################################################################                                                
                                                 
 login through rescue                                         ==========> when rescue kernel available
 enter in to BaseOS/Packages file 
@@ -620,7 +579,6 @@ rpm -ivh kernel-core --force
 cd /mnt/install/repo/BaseOs/Packeges                      
 rpm -ivh --root=/mnt/sysimage/ --replacepkgs kernel-core --force ======> some times "replacepkgs" not work.
 rpm -ivh --root=/mnt/sysimage/ kernel-core --force                                             
-                                                
 
 vi /etc/defaults/grub                                           =======> for change kernel grub time out.                                            
 grub2-mkconfig -o /boot/grub2/grub.cfg                                                  
@@ -628,49 +586,38 @@ grub2-mkconfig -o /boot/grub2/grub.cfg
 grub2-set-defaults 0/1/2                                        ======> set default kernel & value(0/1/2) depend on number of kernel available in the server.                                            
                                                 
                                                                                                
-                                               
-                                                         COMMAND TO CHECK HARDWARE DETAILS
-                                   
+########################################  COMMAND TO CHECK HARDWARE DETAILS #############################################################################
                                                          
- cat /proc/cpuinfo
- cat /proc/meminfo
- dmidecode -t memory                                                         
- free -m
- free -t -m
- vmstat
- netstat
+cat /proc/cpuinfo
+cat /proc/meminfo
+dmidecode -t memory                                                         
+free -m
+free -t -m
+vmstat
+netstat
+ss
+ifconfig 
+hostname -i
+ip address/ip a
+ip -r
  
- 
- ifconfig 
- hostname -i
- ip address/ip a
- 
- 
- 
-                                                        SHORTCUT KEYS
+########################################  SHORTCUT KEYS #############################################################################
                                                         
 ctrl(left side) + R                                               ===========> search reverse command.                                                       
 ctrl + shift + r                                                  ===========> search reverse command.                                                       
 rsync -avh id_rsa root@10.0.2.21:/tmp                             ===========> sharing data [destinatition forder & Ip=10.0.2.21:/tmp   file=id_rsa]  
 w                                                                 ===========> show the list of login user on server.
 rsync -aHAXxSP /old-volume/ /new-volume/                          ===========> copy data from old volume to new volume. 
- 
+
 sudo apt-get install putty-tools 
 sudo puttygen pemKey.pem -o ppkKey.ppk -O private 
 sudo puttygen ppkkey.ppk -O private-openssh -o pemkey.pem 
- 
- 
-scripting topic                                        
-                                                                            
+  
+scripting topic
 cat rootpassreset.txt | head -3 | tail -1 | awk '{print $1}'    =====>  combination of commands we use for scripting.
  
- 
- Automation backup
- expire password 
- 
- 
- 
- 
+Automation backup
+expire password
  
 ########################################  SPACE REFLECTION ON TERMINAL #############################################################################
 
@@ -695,14 +642,11 @@ yum install vdo kmod-vdo                                                  ======
 4) mkdir /root/kapildeo 
 5) mount /dev/mapper/vdo1 /root/kapildepo
 6) vdostatas --hu
-7) df --hu                                               
-                                                        
+7) df --hu
                                                         GROW LOGICAL VDO
 
 1) vdo growLogical --name=vdo1 --vdoLogicalSize=200G                   ==========> increase logical size on customer end.
 2) xfs_growfs /dev/mapper/vdo1                                         ==========> formate after increse logical space.
-
-
                                                         GROW PHYSICAL VDO
 
 1) lvextend -l 100%VG /dev/vg1/lv1                                     ==========> extend lv space
