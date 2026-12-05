@@ -6,7 +6,7 @@
 /passwd
 /shadow
 /dev/vda
-/var/lg
+/var/log
 
                            
 how many way for create file ?
@@ -15,7 +15,6 @@ cat - single file creation.
 touch - multiple file creation.
 vi/vim - single file create and editing tool.(new)
 nano -  single file create and editing tool.(old)                        
-
 
                                                                     cat/tac
                                                                     
@@ -39,36 +38,28 @@ touch -r (file name) (reference file name)                                      
 touch -t 202212061223.30 (file name)                                                     ======> custome time updates(yymmddH:M:s)
 touch -d 'Tuesday 06 December 2022 12:34:25 PM IST' (file name)                          ======> custome time updates(human redable format)
 touch -a -c (file name)                                                                  ======> file access time updates if it will available , else will not create new file.
-touch  /home/10354@creditvidya.local/kapil/kapil/kkkk
-
 
 
                                         mkdir ,cp , mv , tail , head, less, more, cd & wc 
                                                      
-mkdir kapil{a..z}ssh
 mkdir kapil{1..5}
-mkdir -p kalindi/{1..5}
-mkdir  /home/10354@creditvidya.local/kapil/kapil/kkkk
 mkdir -p 1/2/3/4/5
 mkdir 'kapil patil'
 mkdir kapil nikhil umesh
-cd 'kapil patil'
+cd  kapil
 df -h
 wc -w script.sh
 wc -c script.sh
 wc -l script.sh                                                                         ======> w-words, c-charecters, l-lines
 cd ../../..                                                                             ======> 3 steps back
 mv                                                                                      ======> move data or rename file.
-mkdir .kapil                                                                            ======> "." use for create hide folder or hide file. 
-
-
+mkdir .kapil                                                                            ======> "." use for create hide folder or hide file.
 
                                       history                                      
                                       
 history -a                                                                              ======> append history
 bash                                                                                    ======> for refresh terminal
 export PROMPT_COMMAND='history -a'                                                      ======> save this instruction in .bashrc file, it will automatically update history in .bash_history file.
-
 
 
                                       awk
@@ -99,10 +90,6 @@ touch kkkkap2 ; mkdir dhanu ; ls -l                                             
 ifconfig | head -2 | tail -1 | awk '{print                          
 
 
-
-
-
-
                                        vi/vim
 escape mode:
             x    =====> remove selected alphabet
@@ -129,18 +116,14 @@ command mode:
             :! touch india =====> create india directoty on terminal
             :! ls -al =====> create list on terminal
             
-            
-                      
-                                             cut (it will work when data of file placed in equal space(issue resolve by using awk))
-                                             
-                                             
+    
+                                        cut (it will work when data of file placed in equal space(issue resolve by using awk))
+                                                                                          
 cut -c1-5,10-15 kkkkkkk         
 cut -c1,2,3,4,5 kkkkkkk                       =======> display data from colonm 1,2,3,4,5                                                                                   
 cut -c6-15 kkkkkkk                            =======> display data from colonm 6-15
 cut -d: -f1 test.txt                          =======> delimeter set based on colum seperation 
 cut -d' ' -f1,2,3 test.txt                    =======> delimeter set based on space seperation
-
-
 
                                                passwd
 
@@ -154,12 +137,7 @@ echo (user name) | passwd --stdin (new password)
 passwd -S username
 date -s "mention date details"
 
-
-
-
-
                                                     sed 
-
 
 sed -n 'p'  (filename) | nl                                     
 sed -n '1p'  (filename) | nl 
@@ -187,8 +165,6 @@ sed '1r kkkkkkk' credentiol2
 sed -i.backup 's/FORTICLIENT/kapildeo/g' credentiol2
 sed -i 's/^/#/' credentiol2
 sed -i 's/^$//d' credentiol2
-
-
 
 
 
@@ -273,69 +249,11 @@ echo "- - -" > /system/class/fc_host/host*                                ======
     
 echo "1" > /sys/block/sdb/device/delete                                   =========> remove disc from physical server.
 
-
-
 ATTACH NEW HARD DISC: Glo to setting ==> click on add ==> sesect hard drive ==> select SCSI  ==> select on create new virtual disc ==> select size & secect slit virtual disc in to multiple files ==> select machine 2-51 ==> click on finish and click on ok.
                            
-                                                  
-                                                  
-                                                        VDO (Virtual Data Optimizer)
-                                                        
-
-DUPLICATION:- In this concept if you save data in other location number of times it will consume the space only one time.
-
-COMPRESSION:- In this concept you can compress data from GB into KB.
-
-VDO:- concept we will used on lv(lv1)
-                                                        
-                                                        
-                                                        CREATE VDO
-yum install vdo kmod-vdo                                                  ==========> install packege
-1) lvcreate -l 100%VG -n lv1 vg1                                          ==========> create lv 100%VG
-2) vdo create --name=vdo1 --device=/dev/vg1/lv1 --vdoLogicalSize=100G     ==========> create vdo on lv1
-3) mkfs.xfs /dev/mapper/vdo1                                              ==========> format vdo1
-4) mkdir /root/kapildeo 
-5) mount /dev/mapper/vdo1 /root/kapildepo
-6) vdostatas --hu
-7) df --hu
- 
-                                                        
-                                                        
-                                                        GROW LOGICAL VDO
-
-1) vdo growLogical --name=vdo1 --vdoLogicalSize=200G                      ==========> increase logical size on customer end.
-2) xfs_growfs /dev/mapper/vdo1                                            ==========> formate after increse logical space.
-
-
-
-                                                        GROW PHYSICAL VDO
-                                                        
-                                                        
-
-1) lvextend -l 100%VG /dev/vg1/lv1                                        ==========> extend lv space
-2) vdo growPhysical --name=vdo1                                           ==========> increase physical size.
-3) mount /dev/mapper/vdo1 /root/kapildepo                                 ==========> after increase physical size of VDO1
-
-
-vdo deactivate --name=vdo1                                             ==========> deactivate vdo1
-vdo activate --name=vdo1                                               ==========> activate vdo1
-vdo desableComepression --name=vdo1                                    ==========> comepression deactivate in vdo1 
-vdo enableComepression --name=vdo1                                     ==========> comepression activate in vdo1 
-vdo desableDuplicatition --name=vdo1                                   ==========> Duplicatition deactivate in vdo1 
-vdo enableDuplicatition --name=vdo1                                    ==========> Duplicatition activate in vdo1
-vdo stop --name=vdo1                                                   ==========> stop vdo1
-vdo start --name=vdo1                                                  ==========> start vdo1
-vdo remove --name=vdo1                                                 ==========> remove vdo1
-vdo list
-
-NOTE- using cockpit service we can manage our work on dashboard. 
- 
-
 
                                                      REBOOT
-                                                     
-                                                     
-                                                     
+                                                                                                         
 systemctl reboot                                                         =========> smoothly reboot
 reboot                                                                   =========> smoothly reboot
 init 6                                                                   =========> forcefully reboot
@@ -369,14 +287,12 @@ shutdown -c                                                              =======
                               
                                                      
                                                   AT & CRONTAB                                         
-                                                     
-                                                     
+                                                                                                          
  at:- we will use this command to execute a one time job on sheduld time.
- 
  at now                                                                  ========> it will execute immediatly
  at 12:30 PM
  at now +5 minutes/hours/days/months/yrea
- 
+
  atq  or at -l                                                           ========> to check shedule list
  at -c                                                                   ========> will discribe shedule job.
  l
@@ -757,18 +673,51 @@ cat rootpassreset.txt | head -3 | tail -1 | awk '{print $1}'    =====>  combinat
  
  
 ########################################  SPACE REFLECTION ON TERMINAL #############################################################################
- 
- 
- [Use this command for Ext1,2,3 or xfs file system].
- 
- sudo growpart /dev/xvda 1            =======> xvda1 (we have to remove "1" from that name)
- sudo xfs_growfs -d /
- 
 
- 
-[Ext4 file system] Use the resize2fs command.
+जेव्हा partition थेट physical disc तयार केले जाते, तेव्हाची ही पद्धत आहे.
+df -hT                                                               ===========> check file type
+Step 1- Ext1,2,3,4 or xfs file system ⇒ sudo growpart /dev/xvda 1
+Step 2- Ext1,2,3,4 file system ⇒ sudo resize2fs /dev/xvda1
+Step 2- xfs file system ⇒ sudo xfs_growfs -d /dev/xvda1
 
-sudo resize2fs /dev/xvda 1      
-df -hT                ===========> check file type(ext1,2,3,4 or xfs)
 
- 
+########################################   VDO (Virtual Data Optimizer) #############################################################################                                                                                               
+                                                       
+DUPLICATION:- In this concept if you save data in other location number of times it will consume the space only one time.
+COMPRESSION:- In this concept you can compress data from GB into KB.
+VDO:- concept we will used on lv(lv1)
+                                                        
+                                                        CREATE VDO
+yum install vdo kmod-vdo                                                  ==========> install packege
+1) lvcreate -l 100%VG -n lv1 vg1                                          ==========> create lv 100%VG
+2) vdo create --name=vdo1 --device=/dev/vg1/lv1 --vdoLogicalSize=100G     ==========> create vdo on lv1
+3) mkfs.xfs /dev/mapper/vdo1                                              ==========> format vdo1
+4) mkdir /root/kapildeo 
+5) mount /dev/mapper/vdo1 /root/kapildepo
+6) vdostatas --hu
+7) df --hu                                               
+                                                        
+                                                        GROW LOGICAL VDO
+
+1) vdo growLogical --name=vdo1 --vdoLogicalSize=200G                   ==========> increase logical size on customer end.
+2) xfs_growfs /dev/mapper/vdo1                                         ==========> formate after increse logical space.
+
+
+                                                        GROW PHYSICAL VDO
+
+1) lvextend -l 100%VG /dev/vg1/lv1                                     ==========> extend lv space
+2) vdo growPhysical --name=vdo1                                        ==========> increase physical size.
+3) mount /dev/mapper/vdo1 /root/kapildepo                              ==========> after increase physical size of VDO1
+
+vdo deactivate --name=vdo1                                             ==========> deactivate vdo1
+vdo activate --name=vdo1                                               ==========> activate vdo1
+vdo desableComepression --name=vdo1                                    ==========> comepression deactivate in vdo1 
+vdo enableComepression --name=vdo1                                     ==========> comepression activate in vdo1 
+vdo desableDuplicatition --name=vdo1                                   ==========> Duplicatition deactivate in vdo1 
+vdo enableDuplicatition --name=vdo1                                    ==========> Duplicatition activate in vdo1
+vdo stop --name=vdo1                                                   ==========> stop vdo1
+vdo start --name=vdo1                                                  ==========> start vdo1
+vdo remove --name=vdo1                                                 ==========> remove vdo1
+vdo list
+
+NOTE- using cockpit service we can manage our work on dashboard.
