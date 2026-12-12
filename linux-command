@@ -372,11 +372,27 @@ setfacl -dm u:kapildeo:rwx /home/kpatil/Downloade/                        ======
 setfacl -b /home/kpatil/Downloade/                                                    
 setfacl -b /home/kpatil/Downloade/*
                                                      
-                                                       FIREWALL 
-                                                       
+                                                       FIREWALL
+
+
+firewall-cmd --add-rich-rule='rule family=ipv4 source address=192.168.56.131 service name=ssh accept' --permanent
+firewall-cmd --add-rich-rule='rule family=ipv4 source address=192.168.56.131 service name=ssh reject' --permanent
+firewall-cmd --remove-rich-rule='rule family=ipv4 source address=192.168.56.131 service name=ssh accept' --permanent
+firewall-cmd --remove-rich-rule='rule family=ipv4 source address=192.168.56.131 service name=ssh reject' --permanent
+
+firewall-cmd --add-masquera --permenant 
+firewall-cmd --add-forward-port=port=22:proto=tcp:toport=22:toaddr=192.168.56.129 --permanent
+firewall-cmd --remove-forward-port=port=22:proto=tcp:toport=22:toaddr=192.168.56.129 --permanent
+
+firewall-cmd --add-service=ssh --permenant                           ==========> add service in firewall.
+firewall-cmd --remove-service=ssh --permenant                        ==========> remove service in firewall.
+firewall-cmd --add-port=1111/tcp --permenant                         ==========> add costom port in firewall.
+firewall-cmd --remove-port=1111/tcp --permenant                      ==========> remove costom port in firewall.
+firewall-cmd --add-forward-port=port:22:proto=tcp:toport=2222 --permanent ==========> add port-forwardinf in firewall.
+firewall-cmd --remove-forward-port=port:22:proto=tcp:toport=2222 --permanent ==========> remove port-forwardinf in firewall
+
 firewall-cmd --add-interface=enp03 --permenant --zone=home           ==========> ethernet(enp03) interfacing with zone(home) 
 firewall-cmd --remove-interface=enp03 --permenant --zone=home        ==========> ethernet(enp03) remove from zone(home)
-firewall-cmd --add-port=1111/tcp --permenant                         ==========> add costom port in firewall zone.
 firewall-cmd --permenant --new-zone=kapildeo                         ==========> add new zone name
 firewall-cmd --permenant --delete-zone=kapildeo                      ==========> delete zone name 
  
